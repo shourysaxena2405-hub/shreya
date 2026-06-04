@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shreya ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+    text-align:center;
+}
+
+.page{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.active{
+    display:flex;
+}
+
+h1{
+    color:white;
+    text-shadow:2px 2px 5px rgba(0,0,0,0.3);
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+    margin:10px;
+}
+
+.startBtn{
+    background:white;
+    color:#ff4d6d;
+}
+
+.gift{
+    font-size:120px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.gift:hover{
+    transform:scale(1.1);
+}
+
+.emoji{
+    font-size:50px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+.noBtn{
+    background:white;
+    color:#ff4d6d;
+    position:absolute;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Hey Shreya ❤️</h1>
+    <h2>I made a little surprise for you ✨</h2>
+    <button class="startBtn" onclick="nextPage(2)">Start 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Open Your Gift 🎁</h1>
+    <div class="gift" onclick="nextPage(3)">🎁</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>You are one of the most special people in my life 💕</h1>
+    <button onclick="nextPage(4)">Continue ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <h1>Find My Heart ❤️</h1>
+
+    <div>
+        <span class="emoji">🌸</span>
+        <span class="emoji">🦋</span>
+        <span class="emoji">🌹</span>
+        <span class="emoji">⭐</span>
+        <span class="emoji" onclick="nextPage(5)">❤️</span>
+        <span class="emoji">🍫</span>
+        <span class="emoji">😊</span>
+    </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+    <h1>Open When... 💌</h1>
+
+    <button onclick="alert('Never forget how amazing you are 😊')">
+        When Happy 😊
+    </button>
+
+    <button onclick="alert('Everything will be okay. Keep smiling ❤️')">
+        When Sad 🥺
+    </button>
+
+    <button onclick="alert('I hope this surprise makes you smile 😄')">
+        When Bored 😴
+    </button>
+
+    <button onclick="nextPage(6)">Next ➜</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+    <h1>Dear Shreya ❤️</h1>
+
+    <p style="font-size:22px; max-width:700px; color:white;">
+        Every conversation with you becomes my favorite part of the day.
+        Your smile makes everything better.
+        You are truly special to me. 💕
+    </p>
+
+    <h2 style="color:white;">Will You Be Mine? 🌹</h2>
+
+    <button class="yesBtn" onclick="celebrate()">YES ❤️</button>
+    <button class="noBtn" id="noBtn">NO 😅</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="page7">
+    <h1>YAYYYYYY ❤️🎉</h1>
+
+    <h2>
+        You just made me the happiest person alive!
+    </h2>
+
+    <h3>
+        I promise to always care for you,
+        make you smile,
+        and stay by your side. 💖
+    </h3>
+
+    <h1>I Like You, Shreya ❤️</h1>
+</div>
+
+<script>
+
+function nextPage(num){
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page"+num).classList.add("active");
+}
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+    const x=Math.random()*(window.innerWidth-150);
+    const y=Math.random()*(window.innerHeight-100);
+
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+});
+
+function celebrate(){
+
+    nextPage(7);
+
+    for(let i=0;i<80;i++){
+
+        let heart=document.createElement("div");
+
+        heart.innerHTML="❤️";
+
+        heart.classList.add("heart");
+
+        heart.style.left=Math.random()*100+"vw";
+
+        heart.style.fontSize=(20+Math.random()*40)+"px";
+
+        heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },7000);
+    }
+}
+
+</script>
+
+</body>
+</html>
